@@ -172,5 +172,20 @@
     <p>© 2026 José Julián · Ocozocoautla, Chiapas · Hecho con HTML y CSS</p>
   </footer>
 
+  <script>
+    (async () => {
+      const API = "https://api-cms-umtu.onrender.com";
+      try {
+        const res = await fetch(API + "/api/v1/public/landing");
+        if (!res.ok) return;
+        const d = await res.json();
+        if (d.title) document.querySelector(".hero h1").textContent = d.title;
+        if (d.subtitle) document.querySelector(".hero-texto p").textContent = d.subtitle;
+        if (d.cta) document.querySelector(".hero-texto .boton").textContent = d.cta;
+      } catch (e) {
+        // Si la API no responde, se queda el texto que trae el HTML.
+      }
+    })();
+  </script>
 </body>
 </html>
